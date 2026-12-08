@@ -10,8 +10,9 @@
 {{- with index .AllTranslations 0 }}
 <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
 {{- end }}
-<meta name="theme-color" content="#123F3C">
+<meta name="theme-color" content="#F6F3EE">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/hedvig-letters-serif-latin-display-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 {{ $css := resources.Get "css/main.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

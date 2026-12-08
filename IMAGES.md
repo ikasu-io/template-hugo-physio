@@ -16,5 +16,6 @@ Images from Gemini carry Google's invisible SynthID watermark, which marks
 them as AI-generated.
 
 The logo, the favicon and the icons are SVG drawings made for
-this site, under the same licence. The font Instrument Sans is under the
-SIL Open Font License (`static/fonts/OFL-InstrumentSans.txt`).
+this site, under the same licence. The fonts Hedvig Letters Serif (cut
+at its display size) and Instrument Sans are under the SIL Open Font
+License (`static/fonts/OFL-*.txt`).

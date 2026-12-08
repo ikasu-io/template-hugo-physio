@@ -3,51 +3,61 @@
 {{- $mail := printf "mailto:%s?subject=%s" $p.email (.Params.contact.subject | urlquery) -}}
 
 {{ with .Params.hero }}
+{{- $langs := slice }}{{ range hugo.Data.team }}{{ range .languages }}{{ $langs = $langs | append . }}{{ end }}{{ end }}
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-text">
       <p class="eyebrow">{{ .eyebrow }}</p>
       <h1>{{ .title }}</h1>
+      <svg class="wave" viewBox="0 0 260 24" aria-hidden="true"><path pathLength="1" d="M2 14c13 0 13-8 26-8s13 8 26 8 13-8 26-8 13 8 26 8 13-8 26-8 13 8 26 8 13-8 26-8 13 8 26 8 13-8 26-8 13 8 26 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <p class="lead">{{ .text }}</p>
       <p class="actions">
         <a class="button" href="#contact">{{ T "cta" }} {{ partial "icon.html" (dict "name" "arrow") }}</a>
         <a class="button button-ghost" href="#services">{{ .secondary }}</a>
       </p>
     </div>
-    <div class="hero-card">
-      <h2 class="card-title">{{ partial "icon.html" (dict "name" "clock") }} {{ T "hours" }}</h2>
-      {{ partial "hours.html" $ }}
-      <p class="hero-address">{{ partial "icon.html" (dict "name" "pin") }} {{ $p.address.street }}, {{ $p.address.city }}</p>
-    </div>
+    <figure class="hero-figure">
+      {{ partial "img.html" (dict "name" .image "ratio" "4:5" "sizes" "(min-width: 78rem) 34rem, (min-width: 56rem) 42vw, 30rem" "class" "hero-image" "eager" true) }}
+      <div class="hero-card">
+        <h2 class="card-title">{{ partial "icon.html" (dict "name" "clock") }} {{ T "hours" }}</h2>
+        {{ partial "hours.html" $ }}
+        <p class="hero-address">{{ partial "icon.html" (dict "name" "pin") }} {{ $p.address.street }}, {{ $p.address.city }}</p>
+      </div>
+    </figure>
   </div>
-  <div class="container">
-    {{ partial "img.html" (dict "name" .image "ratio" "21:9" "sizes" "(min-width: 76rem) 72rem, 100vw" "class" "hero-image" "eager" true) }}
-  </div>
+  <ul class="container facts-row">
+    <li><span class="fig">{{ len hugo.Data.team }}</span> <span class="what">{{ T "facts_team" }}</span></li>
+    <li><span class="fig">{{ len hugo.Data.services }}</span> <span class="what">{{ T "facts_services" }}</span></li>
+    <li><span class="fig">{{ len (uniq $langs) }}</span> <span class="what">{{ T "facts_languages" }}</span></li>
+  </ul>
 </section>
 {{ end }}
 
 {{ with .Params.services }}
 <section id="services" class="section">
   <div class="container">
-    <header class="section-head reveal">
-      <p class="eyebrow">{{ .eyebrow }}</p>
-      <h2>{{ .title }}</h2>
+    <header class="section-head wide reveal">
+      <div>
+        <p class="eyebrow">{{ .eyebrow }}</p>
+        <h2>{{ .title }}</h2>
+      </div>
       <p>{{ .text }}</p>
     </header>
-    <ul class="services">
-      {{- range hugo.Data.services }}
+    <ol class="services">
+      {{- range $i, $s := hugo.Data.services }}
       {{- $where := printf "data/services.yaml, %s" .icon }}
       <li class="service reveal">
-        <span class="service-icon">{{ partial "icon.html" (dict "name" .icon) }}</span>
+        <span class="service-no">{{ printf "%02d" (add $i 1) }}</span>
         <h3>{{ partial "t.html" (dict "v" .name "where" (printf "%s: name" $where)) }}</h3>
         <p>{{ partial "t.html" (dict "v" .text "where" (printf "%s: text" $where)) }}</p>
+        <span class="service-icon">{{ partial "icon.html" (dict "name" .icon) }}</span>
       </li>
       {{- end }}
-    </ul>
+    </ol>
     {{- with .images }}
     <div class="gallery">
-      {{- range . }}
-      {{ partial "img.html" (dict "name" . "ratio" "3:2" "sizes" "(min-width: 76rem) 36rem, (min-width: 40rem) 50vw, 100vw" "class" "rounded reveal") }}
+      {{- range $i, $name := . }}
+      {{ partial "img.html" (dict "name" $name "ratio" (cond (eq $i 0) "3:2" "4:5") "sizes" "(min-width: 78rem) 44rem, (min-width: 40rem) 55vw, 100vw" "class" "rounded reveal") }}
       {{- end }}
     </div>
     {{- end }}
@@ -80,9 +90,11 @@
 {{ with .Params.team }}
 <section id="team" class="section section-dark">
   <div class="container">
-    <header class="section-head reveal">
-      <p class="eyebrow">{{ .eyebrow }}</p>
-      <h2>{{ .title }}</h2>
+    <header class="section-head wide reveal">
+      <div>
+        <p class="eyebrow">{{ .eyebrow }}</p>
+        <h2>{{ .title }}</h2>
+      </div>
       <p>{{ .text }}</p>
     </header>
     <ul class="team">
@@ -146,7 +158,7 @@
 {{ end }}
 
 {{ with .Params.prices }}
-<section id="prices" class="section section-mist">
+<section id="prices" class="section section-sand">
   <div class="container split split-prices">
     <div>
       <header class="section-head reveal">
